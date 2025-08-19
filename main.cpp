@@ -1,26 +1,25 @@
 ﻿#include <iostream>
 
-enum class Status { Exit = 0, January, February, March, April, May, June, July, August, September, October, November, December };
+enum class Status { January = 1, February, March, April, May, June, July, August, September, October, November, December };
 
 int main() {
 	setlocale(LC_ALL, "Rus");
 
-	int numberMonth{}; //Номер меяца.
+	int numberMonth{}; //Номер месяца.
 
 	//Цикл, до ввода 0.
 	do {
 		std::cout << "Введите число месяца: ";
 		std::cin >> numberMonth;
 
-		int status{ static_cast<int>(numberMonth) };
+		if (numberMonth == 0) {
+			std::cout << "Программа завершена.\n";
+			break;
+		}
 
 		//Ввывод месяца.
-		switch (static_cast<Status>(status))
+		switch (static_cast<Status>(numberMonth))
 		{
-		case Status::Exit:
-			std::cout << "До свидания.\n";
-			break;
-
 		case Status::January:
 			std::cout << "Январь.\n";
 			break;
